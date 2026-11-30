@@ -1,4 +1,4 @@
-import type { Pronostic, Issue } from './types'
+import type { Pronostic, Issue, Forces } from './types'
 import type { Rng } from './rng'
 import { calculerForces } from './force'
 import { calculerPronostic } from './pronostic'
@@ -47,6 +47,9 @@ export function jouerMatchAvecOption(
   adverses: Player[],
   option: Option | undefined,
   rng: Rng,
+  // Effet de la TACTIQUE d'avant-match (défensif/offensif), appliqué comme une option
+  // en plus de celle-ci. undefined = aucune tactique (rien n'est modifié de ce côté).
+  effetsTactique?: { effetsForces?: Partial<Forces>; effetsVariance?: number },
 ): MatchResult {
   // 1) Forces de base des deux équipes, calculées depuis les titulaires.
   //    Les forces adverses ne bougent jamais ici → une const.
@@ -61,6 +64,10 @@ export function jouerMatchAvecOption(
   if (option !== undefined && option.effetsForces !== undefined) {
     nosForces = appliquerEffetsForces(nosForces, option.effetsForces)
   }
+  // Puis l'effet de forces de la tactique (ex. défensif : défense × 1.08).
+  if (effetsTactique?.effetsForces !== undefined) {
+    nosForces = appliquerEffetsForces(nosForces, effetsTactique.effetsForces)
+  }
 
   // 3) Pronostic calculé à partir des forces (déjà modifiées si l'option l'a fait).
   //    `let` car la variance, juste en dessous, peut encore le retoucher.
@@ -71,6 +78,10 @@ export function jouerMatchAvecOption(
   //    (l'outsider a davantage sa chance).
   if (option !== undefined && option.effetsVariance !== undefined) {
     pronostic = appliquerVariance(pronostic, option.effetsVariance)
+  }
+  // Puis la variance de la tactique (ex. offensif : match un peu plus ouvert).
+  if (effetsTactique?.effetsVariance !== undefined) {
+    pronostic = appliquerVariance(pronostic, effetsTactique.effetsVariance)
   }
 
   // 5) On tire l'issue (victoire / nul / défaite) à partir du pronostic FINAL

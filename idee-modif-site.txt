@@ -1,20 +1,31 @@
 a ajouter sur le site : (plus tard)
-note du coach entre 1 et 100 varie en fonction des jauges donc des résultats
-maybe enlever les jauges et garder que cette note qui augmente en cas de victoire ou diminue en cas de defaite (facilite de lisbilte)
-: mais pas forcement dependant ds jauges mais vraiment les résultats finalement il faudrais separer les 2 car 
-jauges varie en fonction des choix 
-notes coach varie en fonction des résultats -> note final transmis au joueur (victoire bonus et defaite malus)
-ajouter le fait de pouvoir faire les compos avant un match en sélectionnant manuellmet les joueurs dans l'effectif
-ajouter une boite mail avec des mail des dirigeant suivant les perfs satisfait ou pas 
-rendre le choix tactique obligatoire avant chaque match 
-rester equilibre : garde les forces comme tel
-       attaqueu : augmente la force offensive et baisse l'offensive (score avec bcp de buts dns tt les cas )	
-       defense : augmente la force defensive baisse l'offensive (score avec peu de buts dns tt les cas)
+
+1.note du coach entre 1 et 100 varie en fonction de x parametres != note final/10 -> ici c la reputation mais expliquer Ducoup aux joueurs a quoi elle coresspond car elle passe sous les radars ici
+2.rendre le choix tactique obligatoire avant chaque match : proposer differente compos pour commencer doucement
+	i. defensive 3 compos defensive -> on reutiliser le meme calcul avec les forces qu'on utilise quand un choix tactique apparaissait force defensive booster...
+	ii. equilibrer idem -> ici les foces reste celle de base 
+	iii. offensive idem -> force offensive booster
+RQ -> j'ai pas encore vue si tu avais garnie le tableau des scores mais en fonction des tactiques on pourrait choisir des resulats serrers ou non 
+
+3.Rendre Realiste les qualifications en coupe au depart bien sur sur la premiere saison on garde le meme principe avec les cadors >90 en ldc…
+  Ensuite a partir de la c'est notre classement qui va compter pour la qualification en Europa ou ldc <=> si on as une petite equipe  on peut se qualifier en ldc  
+
+4. dans le bilan de saison ajouter la progression des joueurs que ce soit positive et negative et surtout en plus de la note des joueurs leur potentiel pour qu'on voit si ils progressent bien, d'ailleurs je sais comment est calculer leur potentiel mais pas comment leur note evolue et en fonction de quoi elle evolue dans le temps
+5.ajouter plus de choix je vais reflechir a quelques un
 
 
-prochaine session : revoir les prestiges des clubs
-revoir l'affichage du classement de fin de saison 
+Retour Test Utilisateur :
 
-l'affichage pour ldc -> pas mal
-affichage Europa league -> a consulter demain 
-affichage Coupe national -> drapeau mal afficher manque de caractere dans les couleurs
+Boucle Repetitive toujours les memes saisons repeter a chaque fois c'est a dire que d'une partie a l'autre ya pas bcp de variation :
+	Solution : ajouter plus de fonctionnalités pour vraiment que les "choix" ici on ne parle pas des choix seulement des questions avant match, mais aussi des choix tactiques d'avant match et plus tard meme faire en sorte déjà ce qu'on peut faire afficher la forme des joueurs ensuite faire en sorte qu'elle varie selon leur notes de match que sa impacte leurs notes et voici la chronologie pour moi : ajout des compos (sur cette maj) -> placer les joueurs manuellement sur la compos et la force de l'equipe se calcul juste app sa(il faudrais donc un effectif plus garnis peut etre 15 -20 joueurs avec des formes qui varie, meme une barre fatigue pour que des fois tu fasse tourner et si tu ft jouer un joueur avec une barre de fatigue inferieur a tel valeur evenement innatendu blesser …)
+
+Et donc sa sa m'amene a la seconde solution qui depend de la precedente mais en plus des choix a garnir il faudrais ajouter plein d'element innatendu bon la on as les blessures d'ailleurs quon pourrait plus exploiter faire jouer un joueur incertain pourrait le blesser.. mais on pourrait, faire des choses tel joueurs a le mal du pays un jeune demande du temps de jeu mais l faudrai que l'utilisateur voit vraiment si son choix a été payant ah oui j'ai relever sa d'ailleurs il faudrais augmenter l'influence des choix sur le match dans le sens ou dans le cas ou le choix a été payant il faut que l'utilisateur le voit;
+Ex : le jeune reclame du temps jeu sous peine de quitter le club -> si ct le bopn choix de le faire jouer : jauges impacter + le joueur obligatoirement marque et meme passe de et nos chances de victoire sont booster car le choix a été bon
+Et si on joue une equipe plus forte que nous on montre "le choix a été fructueux" mais l'ecart avec l'adversaire était trop important mais au moins sa a ameliorer le joueur.
+
+En somme il faudrais ajouter un grand nombre d'evenement qui afflue genre un tres tres grand nombre pour faire en sorte que d'une partie a une autre sa se ressemble pas d'ailleur va voir le site destinyEleven.com tu verra pour les choix ils ont fait quelque chose de semblable.
+
+Dernier point ce sera pour la maj prochaine pas celle la mais ici on ne comprendrait pas trop comment on se retrouve en final de lc Europa… donc on va proposer different mode a la connexion
+MOde complet saison + coupe national + ldc…
+Mode persionaliser : selectionner les coupes que vous souhaiter jouer 
+Et j'ai déjà pas mal d'idee pour cette maj mais concentrons nous sur ce qu'on doit faire mtn 

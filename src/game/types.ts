@@ -143,6 +143,30 @@ export interface Option {
   effetsJoueur?: EffetsJoueur
 }
 
+/** Tactique d'avant-match : les 3 familles de formations.
+ *  - defensive : on bétonne (défense ↑, attaque ↓)
+ *  - equilibre : forces de base
+ *  - offensif  : on pousse (attaque ↑, défense ↓, match plus ouvert) */
+export type CategorieTactique = 'defensive' | 'equilibre' | 'offensif'
+
+/** Une ligne d'une formation : dans quel vivier on puise (poste) et combien de
+ *  joueurs on y place. Ex. { poste: 'D', nombre: 5 } = une ligne de 5 défenseurs. */
+export interface LigneFormation {
+  poste: Poste
+  nombre: number
+}
+
+/** Une formation jouable (ex. 4-3-3). Le gardien est implicite (toujours 1) ; les
+ *  `lignes` décrivent le reste du champ, de la défense vers l'attaque. Deux
+ *  formations peuvent avoir les mêmes effectifs par poste mais un découpage de
+ *  lignes différent (ex. les variantes de 4-3-3) → elles se dessinent différemment. */
+export interface Formation {
+  id: string
+  nom: string
+  categorie: CategorieTactique
+  lignes: LigneFormation[]
+}
+
 /** Un choix fort, tel qu'écrit dans les fichiers JSON de contenu. */
 export interface Choice {
   id: string

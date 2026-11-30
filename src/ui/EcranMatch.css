@@ -135,8 +135,13 @@
   display: flex;
   flex-direction: row;
   gap: var(--esp-2);
-  height: 340px; /* terrain horizontal : plus large que haut */
-  overflow-x: auto; /* si c'est trop étroit (mobile), on peut faire défiler */
+  /* min-height (et NON une hauteur fixe) : le terrain grandit pour contenir la
+     colonne la plus remplie (jusqu'à 5 joueurs) → jamais de défilement VERTICAL. */
+  min-height: 320px;
+  /* overflow-x auto = simple filet de sécurité sur très petit écran. Sur desktop,
+     les colonnes se partagent la largeur (flex 1 1 0) et rentrent toutes →
+     aucune barre de défilement n'apparaît, on voit le terrain entier d'un coup. */
+  overflow-x: auto;
 }
 /* Thème LDC : pelouse teintée BLEU NUIT (match "spécial"). On remplace juste le
    dégradé de fond ; le placement et les pastilles ne changent pas. */
@@ -151,14 +156,15 @@
 }
 
 /* Une "ligne" du terrain = une COLONNE verticale de joueurs (gardien, défense...).
-   flex: 1 0 56px → chaque colonne grandit pour partager la largeur, ne rétrécit
-   pas sous 56px (sinon les noms se chevauchent → on scrolle plutôt). */
+   flex: 1 1 0 → toutes les colonnes se partagent la largeur À ÉGALITÉ et PEUVENT
+   rétrécir (min-width: 0) → la compo entière tient dans le terrain, sans défilement. */
 .terrain__ligne {
   display: flex;
   flex-direction: column;
   justify-content: space-around; /* joueurs répartis sur la hauteur */
   align-items: center;
-  flex: 1 0 56px;
+  flex: 1 1 0;
+  min-width: 0;
 }
 /* Ligne médiane : un trait blanc VERTICAL qui sépare les deux équipes. */
 .terrain__centre {
@@ -285,4 +291,107 @@
 .match__continuer:hover {
   background: var(--accent-fonce);
   border-color: var(--accent-fonce);
+}
+/* Coup d'envoi désactivé tant qu'un choix proposé n'est pas tranché. */
+.match__continuer:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Option de choix actuellement sélectionnée (avant le coup d'envoi). */
+.choix__option--active {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+/* --- Point tactique --- */
+.tactique {
+  text-align: left; /* titres et boutons alignés à gauche */
+  margin: var(--esp-5) 0;
+}
+.tactique__titre {
+  margin-bottom: var(--esp-3);
+}
+.tactique__cat {
+  margin-bottom: var(--esp-3);
+}
+.tactique__cat-nom {
+  font-size: 1rem;
+  color: var(--texte-doux);
+  margin-bottom: var(--esp-2);
+}
+/* Les formations d'une famille, sur une rangée qui passe à la ligne si besoin. */
+.tactique__formations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+}
+.tactique__formation {
+  padding: var(--esp-2) var(--esp-3);
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-sm);
+  font-size: 0.9rem;
+}
+.tactique__formation:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+/* Formation choisie : liseré + fond légèrement teinté d'accent. */
+.tactique__formation--active {
+  border-color: var(--accent);
+  background: var(--accent-doux);
+}
+/* Formation injouable (pas assez de joueurs aptes) : grisée, non cliquable. */
+.tactique__formation:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* --- Prévisualisation de la compo --- */
+.preview {
+  margin: var(--esp-5) 0;
+}
+/* En-tête : nom de la formation à gauche, bloc "Force équipe" à droite. */
+.preview__entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--esp-2);
+}
+.preview__titre {
+  font-size: 1rem;
+}
+.preview__force {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; /* aligné à droite */
+}
+.preview__force-valeur {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+.preview__force-label {
+  font-size: 0.7rem;
+  color: var(--texte-doux);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.preview__force-detail {
+  font-size: 0.75rem;
+  color: var(--texte-doux);
+}
+/* Mini-terrain de preview : notre équipe seule. min-height assez grand pour contenir
+   une colonne de 5 joueurs (3-5-2, 5-x-x) sans rogner le dernier → pas de scroll. */
+.terrain--preview {
+  min-height: 300px;
+}
+
+/* Niveau affiché sous le nom en preview (texte blanc + ombre pour rester lisible). */
+.joueur-terrain__niveau {
+  font-size: 0.68rem;
+  color: #ffffff;
+  opacity: 0.9;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
