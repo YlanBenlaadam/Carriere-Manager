@@ -149,6 +149,11 @@ export interface Option {
  *  - offensif  : on pousse (attaque ↑, défense ↓, match plus ouvert) */
 export type CategorieTactique = 'defensive' | 'equilibre' | 'offensif'
 
+/** Degré d'ouverture d'un match = à quel point le score est susceptible d'être
+ *  riche en buts. Il découle de la tactique : défensive = 'serre' (peu de buts,
+ *  écarts courts), équilibrée = 'normal', offensive = 'ouvert' (matchs à buts). */
+export type Ouverture = 'serre' | 'normal' | 'ouvert'
+
 /** Une ligne d'une formation : dans quel vivier on puise (poste) et combien de
  *  joueurs on y place. Ex. { poste: 'D', nombre: 5 } = une ligne de 5 défenseurs. */
 export interface LigneFormation {

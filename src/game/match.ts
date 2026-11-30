@@ -1,4 +1,4 @@
-import type { Pronostic, Issue, Forces } from './types'
+import type { Pronostic, Issue, Forces, Ouverture } from './types'
 import type { Rng } from './rng'
 import { calculerForces } from './force'
 import { calculerPronostic } from './pronostic'
@@ -49,7 +49,7 @@ export function jouerMatchAvecOption(
   rng: Rng,
   // Effet de la TACTIQUE d'avant-match (défensif/offensif), appliqué comme une option
   // en plus de celle-ci. undefined = aucune tactique (rien n'est modifié de ce côté).
-  effetsTactique?: { effetsForces?: Partial<Forces>; effetsVariance?: number },
+  effetsTactique?: { effetsForces?: Partial<Forces>; effetsVariance?: number; ouverture?: Ouverture },
 ): MatchResult {
   // 1) Forces de base des deux équipes, calculées depuis les titulaires.
   //    Les forces adverses ne bougent jamais ici → une const.
@@ -87,7 +87,9 @@ export function jouerMatchAvecOption(
   // 5) On tire l'issue (victoire / nul / défaite) à partir du pronostic FINAL
   //    (forces et variance déjà appliquées), puis un score cohérent avec l'issue.
   const issue = tirerIssue(pronostic, rng)
-  const score = tirerScore(issue, rng)
+  // Le score est tiré dans la table correspondant à l'ouverture de NOTRE tactique
+  // (défensive = serré, offensive = ouvert). Sans tactique, tirerScore reste 'normal'.
+  const score = tirerScore(issue, rng, effetsTactique?.ouverture)
 
   // 6) On génère les stats des joueurs (notes + buteurs + passeurs) depuis le score.
   const stats = genererNotes(nos, score, rng)

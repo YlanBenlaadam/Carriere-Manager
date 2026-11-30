@@ -1,4 +1,4 @@
-import type { Player, Poste, Forces, Formation, CategorieTactique } from './types'
+import type { Player, Poste, Forces, Formation, CategorieTactique, Ouverture } from './types'
 import { calculerForces } from './force'
 import { appliquerEffetsForces } from './choix'
 
@@ -38,14 +38,17 @@ export const FORMATIONS: Formation[] = [
 // c'est-à-dire qu'il peut contenir seulement attaque, seulement défense, ou les deux mais pas necessairement les 2.
 //effetsVariance?: number signifie que l'effet sur la variance est optionnel, il peut être présent ou non pour chaque catégorie tactique.
 // en java on pourrait ecrire effetVariance?: par effetVariance = 0.08 pour la catégorie offensive, et undefined pour les autres catégories.
+// `ouverture` dit au tirage du score à quel point le match sera riche en buts :
+// défensive = 'serre' (peu de buts, 1-0), offensive = 'ouvert' (3-2, 2-2...),
+// équilibrée = 'normal'. C'est ce qui rend la variance offensive VISIBLE dans le score.
 export const EFFETS_TACTIQUE: Record<
   CategorieTactique,
-  { effetsForces: Partial<Forces>; effetsVariance?: number }
+  { effetsForces: Partial<Forces>; effetsVariance?: number; ouverture: Ouverture }
 > = {
   // si cetegorieTactique = defensive <=> effetsForces = { defense: 1.08, attaque: 0.93 } et effetsVariance = undefined (car non précisé)
-  defensive: { effetsForces: { defense: 1.08, attaque: 0.93 } },
-  equilibre: { effetsForces: {} },
-  offensif: { effetsForces: { attaque: 1.08, defense: 0.93 }, effetsVariance: 0.08 },
+  defensive: { effetsForces: { defense: 1.08, attaque: 0.93 }, ouverture: 'serre' },
+  equilibre: { effetsForces: {}, ouverture: 'normal' },
+  offensif: { effetsForces: { attaque: 1.08, defense: 0.93 }, effetsVariance: 0.08, ouverture: 'ouvert' },
 }
 // changer l'effet sur la variance pour la catégorie offensive à 0.08 signifie que les forces des joueurs seront plus variables, 
 // ce qui peut rendre le jeu plus imprévisible et intéressant.
