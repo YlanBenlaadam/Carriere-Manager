@@ -1,23 +1,45 @@
 a ajouter sur le site : (plus tard)
 
+====================================================================
+✅ DEJA FAIT — MAJ "Point tactique" (prequel de l'effectif vivant, 2026-11-30)
+- Choix tactiques d'avant-match : 9 formations (3 familles def/eq/off), effets
+  sur les forces + la variance, previsualisation de la compo + Force equipe.
+- Numeros de maillot FIXES par joueur (reserves par poste) -> l'attribution
+  automatique des numeros est reglee.
+- Scores serres vs ouverts selon la tactique (defensif = 1-0 ; offensif = matchs
+  a buts). -> la variance offensive se voit maintenant dans le score.
+(Deja fait avant : prestiges, drapeaux + pelouse des coupes, terrain Europa,
+ fiche bilan partageable, bouton tuto + video, mise en ligne Vercel.)
+====================================================================
+
+Maj de demain (effectif vivant)
+
 1.note du coach entre 1 et 100 varie en fonction de x parametres != note final/10 -> ici c la reputation mais expliquer Ducoup aux joueurs a quoi elle coresspond car elle passe sous les radars ici
-2.rendre le choix tactique obligatoire avant chaque match : proposer differente compos pour commencer doucement
-	i. defensive 3 compos defensive -> on reutiliser le meme calcul avec les forces qu'on utilise quand un choix tactique apparaissait force defensive booster...
-	ii. equilibrer idem -> ici les foces reste celle de base 
-	iii. offensive idem -> force offensive booster
-RQ -> j'ai pas encore vue si tu avais garnie le tableau des scores mais en fonction des tactiques on pourrait choisir des resulats serrers ou non 
 
 3.Rendre Realiste les qualifications en coupe au depart bien sur sur la premiere saison on garde le meme principe avec les cadors >90 en ldc…
   Ensuite a partir de la c'est notre classement qui va compter pour la qualification en Europa ou ldc <=> si on as une petite equipe  on peut se qualifier en ldc  
 
 4. dans le bilan de saison ajouter la progression des joueurs que ce soit positive et negative et surtout en plus de la note des joueurs leur potentiel pour qu'on voit si ils progressent bien, d'ailleurs je sais comment est calculer leur potentiel mais pas comment leur note evolue et en fonction de quoi elle evolue dans le temps
+
 5.ajouter plus de choix je vais reflechir a quelques un
 
+6. Pouvoir ajouter les joueurs manuellement sur la compo + donner un sous-poste a chaque joueur (MC/MOC/MDC, ailier/lateral...) pour qu'un joueur pas a son poste
+	perde de son niveau (et donc baisse la force de l'equipe).
+	NB : les numeros de maillot sont DEJA attribues (par poste) ; le sous-poste servira juste a une numerotation classique plus fine.
+
+idee Pour plus tard 
+Ajout de l'argent maj money a voir si avant effctif vivant :
+	i. salaire associer au transfert a chaque club  du coach 
+	ii . petit idicateur pour nos fond personnel et les fonds du club
+	iii. et donc ajout d'un marchee des transfert réfléchis avec des joueurs generer aléatoirement et dont la valeur depend de la note 
+	iiii. et donc on peut acheter des joueurs sur le marche des transfert pr si on as un joueur blesser ou on veut ameliorer l'equipe
+	iiii. faire en sorte en cas de bonne saison + prolongation une hausse du budget de transfert pour permettre au joueur d'ameliorer sa team
+	iiiii. derniere idee sur cette maj a la fin du jeu ajouter l'argent que le coach a coffrer pour la mettre dns la fiche 	telechargable de fin
 
 Retour Test Utilisateur :
 
 Boucle Repetitive toujours les memes saisons repeter a chaque fois c'est a dire que d'une partie a l'autre ya pas bcp de variation :
-	Solution : ajouter plus de fonctionnalités pour vraiment que les "choix" ici on ne parle pas des choix seulement des questions avant match, mais aussi des choix tactiques d'avant match et plus tard meme faire en sorte déjà ce qu'on peut faire afficher la forme des joueurs ensuite faire en sorte qu'elle varie selon leur notes de match que sa impacte leurs notes et voici la chronologie pour moi : ajout des compos (sur cette maj) -> placer les joueurs manuellement sur la compos et la force de l'equipe se calcul juste app sa(il faudrais donc un effectif plus garnis peut etre 15 -20 joueurs avec des formes qui varie, meme une barre fatigue pour que des fois tu fasse tourner et si tu ft jouer un joueur avec une barre de fatigue inferieur a tel valeur evenement innatendu blesser …)
+	Solution : ajouter plus de fonctionnalités pour vraiment que les "choix" ici on ne parle pas des choix seulement des questions avant match, mais aussi des choix tactiques d'avant match et plus tard meme faire en sorte déjà ce qu'on peut faire afficher la forme des joueurs ensuite faire en sorte qu'elle varie selon leur notes de match que sa impacte leurs notes et voici la chronologie pour moi : ajout des compos (✅ FAIT) -> placer les joueurs manuellement sur la compos et la force de l'equipe se calcul juste app sa(il faudrais donc un effectif plus garnis peut etre 15 -20 joueurs avec des formes qui varie, meme une barre fatigue pour que des fois tu fasse tourner et si tu ft jouer un joueur avec une barre de fatigue inferieur a tel valeur evenement innatendu blesser …)
 
 Et donc sa sa m'amene a la seconde solution qui depend de la precedente mais en plus des choix a garnir il faudrais ajouter plein d'element innatendu bon la on as les blessures d'ailleurs quon pourrait plus exploiter faire jouer un joueur incertain pourrait le blesser.. mais on pourrait, faire des choses tel joueurs a le mal du pays un jeune demande du temps de jeu mais l faudrai que l'utilisateur voit vraiment si son choix a été payant ah oui j'ai relever sa d'ailleurs il faudrais augmenter l'influence des choix sur le match dans le sens ou dans le cas ou le choix a été payant il faut que l'utilisateur le voit;
 Ex : le jeune reclame du temps jeu sous peine de quitter le club -> si ct le bopn choix de le faire jouer : jauges impacter + le joueur obligatoirement marque et meme passe de et nos chances de victoire sont booster car le choix a été bon
