@@ -37,6 +37,23 @@ export function creerPartie(clubId: string, effectif: Player[], seed: number): G
   }
 }
 
+// Nouvelle réputation du coach après une saison, bornée dans [0, 100].
+// Elle bouge de REPUTATION_PAR_POINT (3) par point de note au-dessus/sous la
+// moyenne (5.5) : une bonne saison (note > 5.5) la fait monter, une mauvaise baisser.
+// Fonction pure et seule source de vérité : utilisée par terminerSaison (pour MAJ
+// l'état) ET par l'écran de bilan (pour PRÉVISUALISER la nouvelle valeur et l'animer).
+export function nouvelleReputation(reputation: number, note: number): number {
+  const delta = Math.round((note - 5.5) * REPUTATION_PAR_POINT)
+  let resultat = reputation + delta
+  if (resultat < 0) {
+    resultat = 0
+  }
+  if (resultat > 100) {
+    resultat = 100
+  }
+  return resultat
+}
+
 // Termine la saison en cours et renvoie l'état pour la suivante (ou la fin de
 // carrière). Fonction pure : on construit un nouvel état, sans modifier l'ancien.
 // - bilan            : le bilan de la saison (rangs, note, licencié ?)
@@ -62,16 +79,9 @@ export function terminerSaison(
   // 3) Les joueurs prennent un an (jeunes qui progressent, vétérans qui déclinent).
   const effectif = faireVieillirEffectif(state.effectif)
 
-  // 4) La réputation bouge selon la note : au-dessus de 5.5 elle monte, en dessous
-  //    elle baisse. On la garde dans [0, 100].
-  const deltaReputation = Math.round((bilan.note - 5.5) * REPUTATION_PAR_POINT)
-  let reputation = state.reputation + deltaReputation
-  if (reputation < 0) {
-    reputation = 0
-  }
-  if (reputation > 100) {
-    reputation = 100
-  }
+  // 4) La réputation bouge selon la note (au-dessus de 5.5 elle monte, en dessous
+  //    elle baisse), bornée [0, 100]. Calcul centralisé dans nouvelleReputation.
+  const reputation = nouvelleReputation(state.reputation, bilan.note)
 
   // 5) La carrière se termine-t-elle ? Licencié (jauge à 0) ou 5 saisons atteintes.
   let finie = false

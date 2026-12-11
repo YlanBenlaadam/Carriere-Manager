@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { creerPartie, terminerSaison, genererOffres, accepterOffre } from './carriere'
+import { creerPartie, terminerSaison, genererOffres, accepterOffre, nouvelleReputation } from './carriere'
 import { genererEffectif } from '../generation/genererEffectif'
 import { creerRng } from './rng'
 import type { Bilan, Club, Couleurs } from './types'
@@ -18,6 +18,28 @@ const clubsTest: Club[] = [
 
 // Effectif de test partagé par les deux groupes de tests.
 const effectif = genererEffectif('reims', 36, creerRng(1))
+
+describe('nouvelleReputation', () => {
+  it('note moyenne (5.5) → réputation inchangée', () => {
+    expect(nouvelleReputation(40, 5.5)).toBe(40)
+  })
+
+  it('bonne note → la réputation monte (+3 par point au-dessus de 5.5)', () => {
+    expect(nouvelleReputation(40, 7.5)).toBe(46) // +2 pts → +6
+  })
+
+  it('mauvaise note → la réputation baisse', () => {
+    expect(nouvelleReputation(40, 3.5)).toBe(34) // -2 pts → -6
+  })
+
+  it('bornée à 100 par le haut', () => {
+    expect(nouvelleReputation(98, 10)).toBe(100)
+  })
+
+  it('bornée à 0 par le bas', () => {
+    expect(nouvelleReputation(3, 1)).toBe(0)
+  })
+})
 
 describe('creerPartie', () => {
   it('démarre en saison 1 sur le bon club', () => {

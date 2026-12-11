@@ -22,7 +22,8 @@ export function EcranOffres({
   return (
     <div className="offres">
       <h1 className="offres__titre">Intersaison</h1>
-      <p className="offres__sous">Ta réputation : {etat.reputation} / 100</p>
+      <p className="offres__sous">⭐ Ta réputation : {etat.reputation} / 100</p>
+    
 
       {/* Option 1 : rester à son club actuel (prolongation). */}
       <button type="button" className="offres__rester" onClick={() => onChoisir('rester')}>

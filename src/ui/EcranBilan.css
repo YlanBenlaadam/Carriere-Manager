@@ -47,6 +47,62 @@
   margin-bottom: var(--esp-5);
 }
 
+/* Bloc réputation : compact, une petite carte discrète avec le chiffre animé. */
+.bilan__reput {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-1);
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: var(--esp-3) var(--esp-4);
+  margin: 0 auto var(--esp-5);
+}
+.bilan__reput-label {
+  font-size: 0.75rem;
+  color: var(--texte-doux);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.bilan__reput-ligne {
+  display: flex;
+  align-items: baseline;
+  gap: var(--esp-2);
+}
+.bilan__reput-valeur {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--or); /* doré, comme une "cote" */
+  /* chiffres de largeur fixe → le nombre ne "saute" pas pendant l'animation. */
+  font-variant-numeric: tabular-nums;
+}
+.bilan__reput-max {
+  color: var(--texte-doux);
+  font-size: 0.9rem;
+}
+/* Pastille du delta de la saison : vert si gain, rouge si perte. */
+.bilan__reput-delta {
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 2px var(--esp-2);
+  border-radius: 999px;
+}
+.bilan__reput-delta--plus {
+  color: var(--accent);
+  background: var(--accent-doux);
+}
+.bilan__reput-delta--moins {
+  color: var(--danger);
+  background: rgba(226, 56, 56, 0.15);
+}
+.bilan__reput-aide {
+  font-size: 0.75rem;
+  color: var(--texte-doux);
+  max-width: 340px;
+  margin: 0;
+}
+
 /* Tableau du classement. border-collapse = bordures fusionnées en un seul trait. */
 .classement {
   width: 100%;

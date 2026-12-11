@@ -3,7 +3,9 @@ import { CLUBS } from '../data/clubs'
 import { EFFECTIFS } from '../data/effectifs'
 import { classementAvecResultatsJoueur, forceGlobale, faireBilan } from '../game/saison'
 import { bonusPalmaresSaison } from '../game/surperformance'
+import { nouvelleReputation } from '../game/carriere'
 import { creerRng } from '../game/rng'
+import { useCompteurAnime } from './useCompteurAnime'
 import type { GameState, ResultatRencontre, Player, LigneClassement, Bilan, Trophee } from '../game/types'
 import './EcranBilan.css'
 
@@ -67,6 +69,14 @@ export function EcranBilan({
   const bonusCoupes = bonusPalmaresSaison(tropheesSaison)
   const bonusCoupesTexte = bonusCoupes.toFixed(1).replace('.', ',') // format FR "1,3"
 
+  // Réputation : valeur AVANT (celle de la partie, pas encore clôturée) et APRÈS
+  // (prévisualisée via la même fonction que terminerSaison → cohérence garantie).
+  // Le compteur anime le chiffre de l'ancienne vers la nouvelle valeur.
+  const reputAvant = partie.reputation
+  const reputApres = nouvelleReputation(partie.reputation, bilan.note)
+  const reputAffichee = useCompteurAnime(reputAvant, reputApres)
+  const reputDelta = reputApres - reputAvant
+
   // Nom lisible d'un club depuis son id.
   function nomDe(id: string): string {
     return CLUBS.find((c) => c.id === id)!.nom
@@ -101,6 +111,30 @@ export function EcranBilan({
       {bonusCoupes > 0 && (
         <p className="bilan__bonus">🏆 dont +{bonusCoupesTexte} grâce aux coupes gagnées</p>
       )}
+
+      {/* Réputation du coach : le chiffre s'anime de l'ancienne à la nouvelle valeur,
+          avec le delta de la saison et une courte explication (sinon elle passe inaperçue). */}
+      <div className="bilan__reput">
+        <span className="bilan__reput-label">⭐ Réputation</span>
+        <span className="bilan__reput-ligne">
+          <span className="bilan__reput-valeur">{reputAffichee}</span>
+          <span className="bilan__reput-max">/ 100</span>
+          {reputDelta !== 0 && (
+            <span
+              className={
+                'bilan__reput-delta ' +
+                (reputDelta > 0 ? 'bilan__reput-delta--plus' : 'bilan__reput-delta--moins')
+              }
+            >
+              {reputDelta > 0 ? '+' : ''}
+              {reputDelta}
+            </span>
+          )}
+        </span>
+        <p className="bilan__reput-aide">
+          Ta cote d'entraîneur — elle monte quand ta note dépasse 5,5, et attire de plus grands clubs.
+        </p>
+      </div>
 
       {/* Le classement final du championnat (notre ligne surlignée). */}
       <table className="classement">
