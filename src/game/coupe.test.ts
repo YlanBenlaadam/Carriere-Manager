@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { competitionEuropeenne, choisirAdversaireFinale } from './coupe'
+import { competitionEuropeenne, competitionEuropeenneParRang, choisirAdversaireFinale } from './coupe'
 import type { Club, Couleurs } from './types'
 import type { Rng } from './rng'
 
@@ -30,6 +30,23 @@ describe('competitionEuropeenne', () => {
     expect(competitionEuropeenne(62)).toBe('europa')
     expect(competitionEuropeenne(48)).toBe(null)
     expect(competitionEuropeenne(36)).toBe(null)
+  })
+})
+
+describe('competitionEuropeenneParRang', () => {
+  it('rang 1 à 3 → LDC', () => {
+    expect(competitionEuropeenneParRang(1)).toBe('ldc')
+    expect(competitionEuropeenneParRang(3)).toBe('ldc')
+  })
+
+  it('rang 4 à 6 → Europa', () => {
+    expect(competitionEuropeenneParRang(4)).toBe('europa')
+    expect(competitionEuropeenneParRang(6)).toBe('europa')
+  })
+
+  it('rang 7 et au-delà → aucune coupe', () => {
+    expect(competitionEuropeenneParRang(7)).toBe(null)
+    expect(competitionEuropeenneParRang(10)).toBe(null)
   })
 })
 

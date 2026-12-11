@@ -7,11 +7,11 @@ import { EcranOffres } from './ui/EcranOffres'
 import { EcranFinCarriere } from './ui/EcranFinCarriere'
 import { TutoVideo } from './ui/TutoVideo'
 import { creerPartie, terminerSaison, genererOffres, accepterOffre } from './game/carriere'
-import { competitionEuropeenne, choisirAdversaireFinale } from './game/coupe'
+import { competitionEuropeenne, competitionEuropeenneParRang, choisirAdversaireFinale } from './game/coupe'
 import { creerRng } from './game/rng'
 import { CLUBS } from './data/clubs'
 import { EFFECTIFS } from './data/effectifs'
-import type { GameState, Jauges, ResultatRencontre, Bilan, Trophee, Club, Finale } from './game/types'
+import type { GameState, Jauges, ResultatRencontre, Bilan, Trophee, Club, Finale, CompetitionEurope } from './game/types'
 import './App.css'
 
 // Nombre de matchs de CHAMPIONNAT joués à la main dans une saison (le reste simulé).
@@ -33,8 +33,20 @@ function construireFinales(partie: GameState): Finale[] {
     titre: 'Finale — Coupe nationale',
   })
 
-  // Coupe d'Europe selon le prestige : Ligue des Champions, Europa League, ou aucune.
-  const euro = competitionEuropeenne(club.prestige)
+  // Coupe d'Europe, deux cas :
+  //  - on est RESTÉ au même club que la saison précédente → c'est NOTRE CLASSEMENT
+  //    de cette saison-là qui décide (1-3 → LDC, 4-6 → Europa, 7+ → aucune) ;
+  //  - saison 1 (aucun historique) OU on vient de CHANGER de club → on retombe sur
+  //    la règle par PRESTIGE (le nouveau club n'a pas "notre" classement à porter).
+  // On détecte le changement de club en comparant le club du dernier bilan au club
+  // actuel (chaque BilanSaison mémorise le clubId de la saison concernée).
+  let euro: CompetitionEurope | null
+  const dernierBilan = partie.historique[partie.historique.length - 1]
+  if (dernierBilan !== undefined && dernierBilan.clubId === partie.clubId) {
+    euro = competitionEuropeenneParRang(dernierBilan.rangReel)
+  } else {
+    euro = competitionEuropeenne(club.prestige)
+  }
   if (euro !== null) {
     const advEuro = choisirAdversaireFinale(euro, club, CLUBS, rng)
     let titre = 'Finale — Europa League'

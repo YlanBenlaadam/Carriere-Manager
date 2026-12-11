@@ -10,11 +10,34 @@ const SEUIL_EUROPA = 60 // à partir de là (et sous cador), le club joue l'Euro
 //   >= 90 (cador)      → Ligue des Champions
 //   60 à 89 (mid)      → Europa League
 //   < 60 (petit)       → aucune
+// Utilisé pour la SAISON 1 (on n'a pas encore de classement), et pour les autres
+// clubs (simulés) dont on ne suit pas le parcours année après année.
 export function competitionEuropeenne(prestige: number): CompetitionEurope | null {
   if (prestige >= SEUIL_CADOR) {
     return 'ldc'
   }
   if (prestige >= SEUIL_EUROPA) {
+    return 'europa'
+  }
+  return null
+}
+
+// Seuils de qualification européenne PAR CLASSEMENT (dès la saison 2 : on se base
+// sur le rang final de la saison précédente, pas sur le prestige du club).
+const RANG_MAX_LDC = 3 // rang 1 à 3 → Ligue des Champions
+const RANG_MAX_EUROPA = 6 // rang 4 à 6 → Europa League ; au-delà → aucune
+
+// Quelle coupe d'Europe joue-t-on selon NOTRE classement de la saison précédente ?
+//   1 à 3  → Ligue des Champions
+//   4 à 6  → Europa League
+//   7 et + → aucune
+// (Le rang vaut toujours au moins 1.) Ainsi, même une petite équipe qui finit dans
+// le top 3 jouera la LDC la saison suivante — c'est tout l'intérêt de la règle.
+export function competitionEuropeenneParRang(rang: number): CompetitionEurope | null {
+  if (rang <= RANG_MAX_LDC) {
+    return 'ldc'
+  }
+  if (rang <= RANG_MAX_EUROPA) {
     return 'europa'
   }
   return null
