@@ -395,3 +395,106 @@
   opacity: 0.9;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
+
+/* --- Composition manuelle : interaction sur le terrain + banc --- */
+/* Joueur cliquable/déplaçable (compo d'avant-match). */
+.joueur-terrain--interactif {
+  cursor: pointer;
+  user-select: none; /* évite de sélectionner le texte en tapant/glissant */
+  touch-action: manipulation;
+}
+/* Joueur SÉLECTIONNÉ (tap ou début de glisser) : liseré plein d'accent. */
+.joueur-terrain--selection .joueur-terrain__pastille {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+/* Emplacement COMPATIBLE (où la sélection peut aller) : halo vert pointillé. */
+.joueur-terrain--compatible .joueur-terrain__pastille {
+  outline: 2px dashed var(--accent);
+  outline-offset: 2px;
+}
+
+/* Banc des remplaçants : panneau sombre sous le terrain. */
+.banc {
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: var(--esp-3);
+  margin-top: var(--esp-3);
+  text-align: left;
+}
+.banc__entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--esp-2);
+}
+.banc__titre {
+  color: var(--texte-doux);
+  font-size: 0.95rem;
+}
+/* Bouton "Compo auto" : discret (petit). */
+.banc__auto {
+  font-size: 0.8rem;
+  padding: var(--esp-1) var(--esp-3);
+}
+/* Rangée de cartes : défile horizontalement si trop de remplaçants (mobile). */
+.banc__liste {
+  display: flex;
+  gap: var(--esp-2);
+  overflow-x: auto;
+  padding-bottom: var(--esp-1);
+}
+/* Une carte de remplaçant. flex: 0 0 auto → garde sa largeur, ne s'écrase pas. */
+.banc-joueur {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 78px;
+  padding: var(--esp-2);
+  background: var(--surface-2);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-sm);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+.banc-joueur__pastille {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #ffffff;
+  border: 3px solid; /* la couleur (secondaire du club) vient du style inline */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+.banc-joueur__nom {
+  font-size: 0.78rem;
+}
+.banc-joueur__meta {
+  font-size: 0.68rem;
+  color: var(--texte-doux);
+}
+/* États d'interaction du banc (mêmes codes couleur que le terrain). */
+.banc-joueur--selection {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.banc-joueur--compatible {
+  outline: 2px dashed var(--accent);
+  outline-offset: 2px;
+}
+/* Remplaçant blessé : grisé et non cliquable. */
+.banc-joueur--blesse {
+  opacity: 0.5;
+  cursor: default;
+}
+.banc__aide {
+  margin-top: var(--esp-2);
+  font-size: 0.72rem;
+  color: var(--texte-doux);
+}
