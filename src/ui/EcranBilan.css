@@ -132,6 +132,72 @@
   font-weight: 700;
 }
 
+/* Sous-titre de section dans le bilan (ex. "Évolution de l'effectif"). */
+.bilan__sous-titre {
+  text-align: left;
+  margin-bottom: var(--esp-2);
+}
+.bilan__evo-aide {
+  text-align: left;
+  color: var(--texte-doux);
+  font-size: 0.85rem;
+  margin-bottom: var(--esp-3);
+}
+
+/* Tableau d'évolution de l'effectif (même esprit visuel que le classement). */
+.effectif-evo {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: var(--esp-5);
+}
+.effectif-evo th,
+.effectif-evo td {
+  padding: var(--esp-2);
+  border-bottom: 1px solid var(--bordure);
+  text-align: center;
+}
+.effectif-evo th {
+  color: var(--texte-doux);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+/* La colonne "Joueur" alignée à gauche (le reste centré). */
+.effectif-evo__nom-col {
+  text-align: left;
+}
+/* Petite pastille du poste (G/D/M/A) devant le nom. */
+.effectif-evo__poste {
+  display: inline-block;
+  min-width: 20px;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--texte-doux);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-sm);
+  padding: 0 4px;
+  margin-right: var(--esp-1);
+}
+.effectif-evo__niveau {
+  font-weight: 700;
+  white-space: nowrap; /* "62 → 65 +3" reste sur une seule ligne */
+}
+/* Delta de niveau : vert si le joueur progresse, rouge s'il décline. */
+.effectif-evo__delta {
+  margin-left: var(--esp-1);
+  font-size: 0.8rem;
+}
+.effectif-evo__delta--plus {
+  color: var(--accent);
+}
+.effectif-evo__delta--moins {
+  color: var(--danger);
+}
+/* Potentiel : discret (c'est un plafond, pas une valeur "vive"). */
+.effectif-evo__pot {
+  color: var(--texte-doux);
+}
+
 /* Bouton d'action principal (vert). */
 .bilan__continuer {
   background: var(--accent);

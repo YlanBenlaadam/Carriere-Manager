@@ -4,6 +4,7 @@ import { EFFECTIFS } from '../data/effectifs'
 import { classementAvecResultatsJoueur, forceGlobale, faireBilan } from '../game/saison'
 import { bonusPalmaresSaison } from '../game/surperformance'
 import { nouvelleReputation } from '../game/carriere'
+import { faireVieillirJoueur } from '../game/progression'
 import { creerRng } from '../game/rng'
 import { useCompteurAnime } from './useCompteurAnime'
 import type { GameState, ResultatRencontre, Player, LigneClassement, Bilan, Trophee } from '../game/types'
@@ -76,6 +77,23 @@ export function EcranBilan({
   const reputApres = nouvelleReputation(partie.reputation, bilan.note)
   const reputAffichee = useCompteurAnime(reputAvant, reputApres)
   const reputDelta = reputApres - reputAvant
+
+  // Prévisualisation de l'évolution de l'effectif à l'intersaison. On applique la
+  // MÊME fonction que terminerSaison (faireVieillirJoueur) → ce qu'on montre ici est
+  // EXACTEMENT ce qui sera appliqué au clic sur "Continuer" (pas de divergence).
+  // Pour chaque joueur : son niveau actuel, son niveau après vieillissement, le delta.
+  // Trié par niveau décroissant (les cadres en premier), comme dans le hub.
+  const progressionEffectif = [...partie.effectif]
+    .sort((a, b) => b.niveau - a.niveau)
+    .map((joueur) => {
+      const apres = faireVieillirJoueur(joueur)
+      return { joueur, niveauApres: apres.niveau, delta: apres.niveau - joueur.niveau }
+    })
+
+  // On n'affiche QUE les joueurs dont le niveau bouge (progression ou déclin) : on
+  // masque ceux qui restent stables / sont déjà à leur plein potentiel, pour garder
+  // la section courte et pertinente.
+  const evoNotable = progressionEffectif.filter((p) => p.delta !== 0)
 
   // Nom lisible d'un club depuis son id.
   function nomDe(id: string): string {
@@ -165,6 +183,57 @@ export function EcranBilan({
           })}
         </tbody>
       </table>
+
+      {/* Évolution de l'effectif : aperçu de ce que l'intersaison va appliquer.
+          On ne liste QUE les joueurs qui bougent (progression des jeunes vers leur
+          potentiel, déclin des vétérans). L'âge affiché est celui de la saison
+          PROCHAINE (âge + 1), pour coller au calcul qui fait évoluer le niveau. */}
+      <h2 className="bilan__sous-titre">Évolution de l'effectif</h2>
+      {evoNotable.length === 0 ? (
+        <p className="bilan__evo-aide">
+          Aucun joueur n'a progressé ni décliné cette saison.
+        </p>
+      ) : (
+        <>
+          <p className="bilan__evo-aide">
+            À l'intersaison, ces joueurs évoluent (âge de la saison prochaine) :
+          </p>
+          <table className="effectif-evo">
+            <thead>
+              <tr>
+                <th className="effectif-evo__nom-col">Joueur</th>
+                <th>Âge</th>
+                <th>Niveau</th>
+                <th>Potentiel</th>
+              </tr>
+            </thead>
+            <tbody>
+              {evoNotable.map(({ joueur, niveauApres, delta }) => (
+                <tr key={joueur.id}>
+                  <td className="effectif-evo__nom-col">
+                    <span className="effectif-evo__poste">{joueur.poste}</span> {joueur.prenom}{' '}
+                    {joueur.nom}
+                  </td>
+                  <td>{joueur.age + 1}</td>
+                  <td className="effectif-evo__niveau">
+                    {joueur.niveau} → {niveauApres}
+                    <span
+                      className={
+                        'effectif-evo__delta ' +
+                        (delta > 0 ? 'effectif-evo__delta--plus' : 'effectif-evo__delta--moins')
+                      }
+                    >
+                      {delta > 0 ? '+' : ''}
+                      {delta}
+                    </span>
+                  </td>
+                  <td className="effectif-evo__pot">{joueur.potentiel}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      )}
 
       <button type="button" className="bilan__continuer" onClick={() => onTerminer(bilan)}>
         Continuer
